@@ -1,0 +1,11 @@
+p,method,both,R_only,BF_only,neither
+128,CoStar,10,0,0,0
+128,Greedy,1,0,9,0
+128,HDRF,1,0,9,0
+128,Hash,1,0,0,9
+128,DBH,0,0,8,2
+256,CoStar,9,1,0,0
+256,Greedy,3,0,7,0
+256,HDRF,1,0,9,0
+256,Hash,1,0,0,9
+256,DBH,0,0,8,2

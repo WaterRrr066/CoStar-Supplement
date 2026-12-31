@@ -1,0 +1,7 @@
+gain_sign,metric,win_pct,peak_losses_below_1pct,peak_losses
+positive,redrawn_mean_S2,96.30434782608695,,
+positive,original_S2,79.8913043478261,,
+positive,peak,58.53260869565217,102,733
+negative,redrawn_mean_S2,2.9524539877300615,,
+negative,original_S2,24.73159509202454,,
+negative,peak,31.48006134969325,171,1737

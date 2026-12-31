@@ -1,0 +1,56 @@
+p,method,min_R,median_excess_R_band,graphs_at_minimum,graphs
+12,CoStar-Line,4,0,5,5
+30,CoStar-Line,6,0,5,5
+56,CoStar-Line,8,0,5,5
+132,CoStar-Line,12,0,5,5
+182,CoStar-Line,14,0,5,5
+12,PD,4,0,5,5
+30,PD,6,0,5,5
+56,PD,8,0,5,5
+132,PD,12,0,5,5
+182,PD,14,0,5,5
+12,Mixed-State,4,1 to 2,2,5
+30,Mixed-State,6,0,4,5
+56,Mixed-State,8,0,3,5
+132,Mixed-State,12,1 to 2,2,5
+182,Mixed-State,14,0,4,5
+12,HCPD,4,3 to 7,0,5
+30,HCPD,6,8 to 31,0,5
+56,HCPD,8,32 or more,0,5
+132,HCPD,12,32 or more,0,5
+182,HCPD,14,32 or more,0,5
+12,CoStar,4,1 to 2,0,5
+30,CoStar,6,1 to 2,0,5
+56,CoStar,8,3 to 7,0,5
+132,CoStar,12,3 to 7,0,5
+182,CoStar,14,3 to 7,0,5
+12,EP2D,4,1 to 2,0,5
+30,EP2D,6,3 to 7,0,5
+56,EP2D,8,3 to 7,0,5
+132,EP2D,12,8 to 31,0,5
+182,EP2D,14,8 to 31,0,5
+12,BISP,4,1 to 2,0,5
+30,BISP,6,1 to 2,0,5
+56,BISP,8,1 to 2,0,5
+132,BISP,12,1 to 2,0,5
+182,BISP,14,1 to 2,0,5
+12,Hash,4,8 to 31,0,5
+30,Hash,6,8 to 31,0,5
+56,Hash,8,32 or more,0,5
+132,Hash,12,32 or more,0,5
+182,Hash,14,32 or more,0,5
+12,DBH,4,8 to 31,0,5
+30,DBH,6,8 to 31,0,5
+56,DBH,8,32 or more,0,5
+132,DBH,12,32 or more,0,5
+182,DBH,14,32 or more,0,5
+12,Greedy,4,8 to 31,0,5
+30,Greedy,6,8 to 31,0,5
+56,Greedy,8,8 to 31,0,5
+132,Greedy,12,8 to 31,0,5
+182,Greedy,14,8 to 31,0,5
+12,HDRF,4,8 to 31,0,5
+30,HDRF,6,8 to 31,0,5
+56,HDRF,8,32 or more,0,5
+132,HDRF,12,32 or more,0,5
+182,HDRF,14,32 or more,0,5

@@ -1,4 +1,4 @@
-"""Stateless, undirected edge routing for EPF, EPR and EPS."""
+"""Stateless, undirected edge routing for CoStar, CoStar-Arc and CoStar-Line."""
 
 from math import isqrt
 from operator import index
@@ -29,19 +29,19 @@ def _label(vertex, salt, domain):
     return np.int64(z % np.uint64(domain))
 
 
-def epf(u, v, p, seed=173):
-    """Route into p partitions using a triangular core and a residual strip."""
+def costar(u, v, p, seed=173):
+    """CoStar routes into p partitions using a triangular core and a residual strip."""
     p = index(p)
     u, v, salt = _inputs(u, v, p, seed)
     x = (isqrt(8 * p + 1) - 1) // 2
     core = x * (x + 1) // 2
     # The label scale is 10. Integer arithmetic gives floor(10 sqrt(4 p core)).
     domain = isqrt(400 * p * core)
-    return _epf(u, v, salt, x, core, p - core, domain)
+    return _costar(u, v, salt, x, core, p - core, domain)
 
 
 @njit
-def _epf(u, v, salt, x, core, remainder, domain):
+def _costar(u, v, salt, x, core, remainder, domain):
     out = np.empty(len(u), dtype=np.int32)
     for i in range(len(u)):
         a = _label(u[i], salt, domain)
@@ -58,18 +58,18 @@ def _epf(u, v, salt, x, core, remainder, domain):
     return out
 
 
-def epr(u, v, x, seed=173):
-    """Route on 2x+1 cyclic rows of x columns, giving p = x(2x+1)."""
+def costar_arc(u, v, x, seed=173):
+    """CoStar-Arc routes on 2x+1 cyclic rows of x columns, giving p = x(2x+1)."""
     x = index(x)
     if x < 1:
         raise ValueError("x must be positive.")
     p = x * (2 * x + 1)
     u, v, salt = _inputs(u, v, p, seed)
-    return _epr(u, v, salt, x, p)
+    return _costar_arc(u, v, salt, x, p)
 
 
 @njit
-def _epr(u, v, salt, x, p):
+def _costar_arc(u, v, salt, x, p):
     out = np.empty(len(u), dtype=np.int32)
     for i in range(len(u)):
         ra, ca = divmod(_label(u[i], salt, p), x)
@@ -83,8 +83,8 @@ def _epr(u, v, salt, x, p):
     return out
 
 
-def eps(u, v, q, seed=173):
-    """Route on the q(q+1) affine lines over a prime field of order q."""
+def costar_line(u, v, q, seed=173):
+    """CoStar-Line routes on the q(q+1) affine lines over a prime field of order q."""
     q = index(q)
     if q < 2:
         raise ValueError("q must be prime.")
@@ -92,11 +92,11 @@ def eps(u, v, q, seed=173):
     if any(q % d == 0 for d in range(2, isqrt(q) + 1)):
         raise ValueError("q must be prime.")
     inv = np.array([0] + [pow(d, -1, q) for d in range(1, q)], dtype=np.int64)
-    return _eps(u, v, salt, q, inv)
+    return _costar_line(u, v, salt, q, inv)
 
 
 @njit
-def _eps(u, v, salt, q, inv):
+def _costar_line(u, v, salt, q, inv):
     domain = q * q * (q + 1)
     out = np.empty(len(u), dtype=np.int32)
     for i in range(len(u)):

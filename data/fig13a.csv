@@ -1,0 +1,10 @@
+graph,p,stage,costar_time_reduction_vs_bisp_pct,marker,delivery_rank
+Google,128,Partition,24.545946066559445,knee,
+Google,128,Ready,7.933449064702247,knee,
+Google,128,Delivery,24.951672315239215,knee,3
+Patents,128,Partition,19.56654952883249,knee,
+Patents,128,Ready,5.056423295548473,knee,
+Patents,128,Delivery,16.938407144797562,knee,4
+Orkut,128,Partition,49.3511493708969,knee,
+Orkut,128,Ready,27.708492624330106,fastest,
+Orkut,128,Delivery,22.640560335085457,fastest,1

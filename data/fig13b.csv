@@ -1,0 +1,7 @@
+graph,p,stage,costar_time_reduction_vs_bisp_pct,marker,first,first_s,second,second_s
+Orkut,128,Partition,49.3511493708969,knee,,,,
+Orkut,128,Ready,27.708492624330106,fastest,,,,
+Orkut,128,Delivery,22.640560335085457,fastest,CoStar,108.88,EP2D (orig.),120.02
+Orkut,256,Partition,44.6223784155534,fastest,,,,
+Orkut,256,Ready,23.33804815570527,knee,,,,
+Orkut,256,Delivery,15.577272150982724,fastest,CoStar,144.05,EP2D (shared),145.89
